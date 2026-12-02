@@ -1,5 +1,6 @@
 table#tlayout {
     width: 100%;
+    table-layout: fixed;
     border: none;
     border-collapse: separate;
     background: white;
@@ -19,8 +20,9 @@ body {
 	padding-left: 8px;
 	padding-right: 8px;
 	font-size: 1.0em;
-	width: 175px;
-	white-space: nowrap;
+    box-sizing: border-box;
+	width: 250px;
+	white-space: normal;
     text-align: left;
     vertical-align: top;
 }
@@ -38,6 +40,7 @@ body {
     background: white;
     text-align: left;
     vertical-align: top;
+    overflow-wrap: anywhere;
 }
 
 #layout-menu a {
@@ -366,6 +369,20 @@ table.imgtable img {
 }
 
 @media (max-width: 768px) {
+    #tlayout, #tlayout > tbody, #tlayout > tbody > tr, #tlayout > tbody > tr > td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #layout-menu {
+        padding-bottom: 0.5em;
+    }
+
+    #layout-content {
+        padding: 1em;
+    }
+
     table.imgtable img {
         max-width: 150px;
     }
